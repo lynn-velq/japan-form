@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本不動產需求調查表｜Lynn @lynn.velq</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans JP', sans-serif; background: #f5f0eb; min-height: 100vh; padding: 2.5rem 1rem 3rem; color: #1a1208; }
+  .page-header { text-align: center; margin-bottom: 2rem; }
+  .page-header h1 { font-family: 'Noto Serif JP', serif; font-size: 1.6rem; font-weight: 600; color: #1a1208; letter-spacing: 0.05em; }
+  .page-header p { font-size: 0.85rem; color: #6b5c3e; margin-top: 0.5rem; }
+  .form-card { background: #fffdf9; border: 1px solid #d9ccb8; border-radius: 12px; max-width: 800px; margin: 0 auto 1.5rem; overflow: hidden; }
+  .section { padding: 1.4rem 2rem; border-bottom: 1px solid #e8dfd0; }
+  .section:last-child { border-bottom: none; }
+  .sec-label { font-size: 0.68rem; font-weight: 500; color: #9c7f52; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 8px; }
+  .sec-label::after { content: ''; flex: 1; height: 1px; background: #e0d5c2; }
+  .sub-label { font-size: 0.73rem; color: #9c7f52; font-weight: 500; margin: 0.9rem 0 0.5rem; padding-bottom: 3px; border-bottom: 1px dashed #e0d5c2; }
+  .sub-label:first-child { margin-top: 0; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.9rem; }
+  .full { grid-column: 1 / -1; }
+  .f { display: flex; flex-direction: column; gap: 4px; }
+  .f > span { font-size: 0.78rem; color: #6b5c3e; }
+  .f > span .r { color: #c05c2a; }
+  .f input, .f select, .f textarea { background: #fff; border: 1px solid #d9ccb8; border-radius: 6px; padding: 7px 11px; font-size: 0.88rem; color: #1a1208; width: 100%; outline: none; font-family: inherit; }
+  .f select { color: #1a1208; background-color: #fff; }
+  .f select option { color: #1a1208; background-color: #fff; }
+  .f input:focus, .f select:focus, .f textarea:focus { border-color: #9c7f52; }
+  .f textarea { resize: vertical; min-height: 75px; }
+  .irow { display: flex; align-items: center; gap: 8px; }
+  .irow em { font-size: 0.83rem; color: #6b5c3e; white-space: nowrap; font-style: normal; }
+  .irow input, .irow select { flex: 1; }
+  .cg { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
+  .ci { display: inline-flex; align-items: center; gap: 5px; background: #f9f5ef; border: 1px solid #d9ccb8; border-radius: 6px; padding: 5px 11px; cursor: pointer; font-size: 0.83rem; color: #3d2f18; user-select: none; transition: background 0.12s, border-color 0.12s, color 0.12s; }
+  .ci:hover { border-color: #9c7f52; background: #f0e8d8; }
+  .ci.on { background: #3d2f18; color: #f5edd8; border-color: #3d2f18; }
+  .form-credit { text-align: center; padding: 0.9rem 2rem 1.2rem; font-size: 0.76rem; color: #b09070; }
+  .dl-btn { display: block; margin: 0 auto; padding: 12px 42px; background: #c8a96e; color: #1a1208; border: none; border-radius: 8px; font-size: 0.93rem; font-weight: 500; cursor: pointer; font-family: inherit; }
+  .dl-btn:hover { background: #b8964f; }
+  .dl-btn:disabled { background: #c8c0b0; color: #7a7060; cursor: not-allowed; }
+  .status { text-align: center; margin-top: 0.7rem; font-size: 0.82rem; color: #6b5c3e; min-height: 1.1rem; }
+  @media (max-width: 600px) {
+    .g2, .g3 { grid-template-columns: 1fr; }
+    .full { grid-column: 1; }
+    .section { padding: 1.2rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>🏠 日本不動產需求調查表</h1>
+  <p>填寫完成後，點擊「下載需求表圖片」，直接提供給您的仲介</p>
+</div>
+
+<div class="form-card">
+  <div class="section">
+    <div class="sec-label">基本資料</div>
+    <div class="g2">
+      <div class="f"><span>中文姓名</span><input id="name-zh" placeholder="王小明"></div>
+      <div class="f"><span>英文姓名（在留卡）<span class="r"> *</span></span><input id="name-en" placeholder="WANG XIAOMING"></div>
+      <div class="f"><span>國籍</span><input id="nationality" placeholder="台灣"></div>
+      <div class="f"><span>聯絡電話 / LINE ID</span><input id="contact" placeholder="+886-912-345-678"></div>
+      <div class="f full"><span>Email</span><input id="email" type="email" placeholder="example@mail.com"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">目的與時程</div>
+    <div class="g2">
+      <div class="f"><span>租屋目的<span class="r"> *</span></span>
+        <select id="purpose"><option value="">請選擇</option><option>自住（長期居留）</option><option>自住（短期旅居）</option><option>自住（打工度假）</option><option>投資用（出租）</option><option>留學</option><option>其他</option></select>
+      </div>
+      <div class="f"><span>期望入住日期<span class="r"> *</span></span><input id="move-in" placeholder="例：2025年4月、越快越好"></div>
+      <div class="f"><span>租期長度</span>
+        <select id="lease-term"><option value="">請選擇</option><option>6個月以下（定期）</option><option>6個月〜1年</option><option>1年〜2年</option><option>2年以上</option><option>不限</option></select>
+      </div>
+      <div class="f"><span>在日簽證狀況</span>
+        <select id="visa"><option value="">請選擇</option><option>尚未申請</option><option>觀光簽證</option><option>打工度假簽證</option><option>工作簽證</option><option>學生簽證</option><option>永久居留</option><option>日本配偶簽證</option><option>其他</option></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">地點偏好</div>
+    <div class="sub-label">居住地點條件</div>
+    <div class="g2">
+      <div class="f"><span>希望都市／縣市<span class="r"> *</span></span><input id="city" placeholder="例：東京、大阪、京都"></div>
+      <div class="f"><span>希望區域／車站</span><input id="area" placeholder="例：新宿区、渋谷駅周辺"></div>
+      <div class="f"><span>距最近車站步行時間</span>
+        <select id="walk-time"><option value="">不限</option><option>5分鐘以內</option><option>10分鐘以內</option><option>15分鐘以內</option><option>15分鐘以上也可</option></select>
+      </div>
+      <div class="f"><span>樓層偏好</span>
+        <select id="floor"><option value="">不限</option><option>1樓</option><option>2樓以上</option><option>高層（10樓以上）</option></select>
+      </div>
+    </div>
+    <div class="sub-label">通勤條件</div>
+    <div class="g3">
+      <div class="f"><span>工作地點 / 學校 最近車站</span><input id="workplace" placeholder="例：梅田駅、なんば駅"></div>
+      <div class="f"><span>可接受通勤時間</span><div class="irow"><input id="commute" placeholder="30"><em>分鐘以內</em></div></div>
+      <div class="f"><span>可接受轉乘次數</span>
+        <select id="transfers"><option value="">請選擇</option><option>直達（不轉乘）</option><option>1次以內</option><option>2次以內</option><option>不限</option></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">物件條件</div>
+    <div class="g2" style="margin-bottom:0.9rem;">
+      <div class="f"><span>物件類型<span class="r"> *</span></span>
+        <select id="prop-type"><option value="">請選擇</option><option>マンション（電梯大樓）</option><option>アパート（木造公寓）</option><option>一軒家（獨棟）</option><option>シェアハウス</option><option>不限</option></select>
+      </div>
+      <div class="f"><span>最低面積（㎡）</span><input id="min-size" placeholder="例：25㎡"></div>
+      <div class="f"><span>建築年份</span>
+        <select id="build-year"><option value="">不限</option><option>10年以內（新築偏好）</option><option>20年以內</option><option>新舊不拘</option></select>
+      </div>
+    </div>
+    <div class="f">
+      <span>間取（格局）<span class="r"> *</span>　<span style="color:#9c7f52;font-size:0.72rem;">可複選</span></span>
+      <div class="cg" id="layout-group">
+        <div class="ci" data-val="1R">1R</div>
+        <div class="ci" data-val="1K">1K</div>
+        <div class="ci" data-val="1DK">1DK</div>
+        <div class="ci" data-val="1LDK">1LDK</div>
+        <div class="ci" data-val="2K">2K</div>
+        <div class="ci" data-val="2DK">2DK</div>
+        <div class="ci" data-val="2LDK">2LDK</div>
+        <div class="ci" data-val="3LDK">3LDK</div>
+        <div class="ci" data-val="4LDK以上">4LDK以上</div>
+        <div class="ci" data-val="不限">不限</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">預算</div>
+    <div class="g2">
+      <div class="f"><span>月租預算，含共益費／管理費（円）<span class="r"> *</span></span>
+        <div class="irow"><input id="rent-min" placeholder="最低"><em>〜</em><input id="rent-max" placeholder="最高"><em>円</em></div>
+      </div>
+      <div class="f"><span>初期費用預算（円）</span><input id="initial-cost" placeholder="例：30〜50萬円、越低越好"></div>
+      <div class="f"><span>是否可接受禮金（礼金）</span>
+        <select id="reikin"><option value="">請選擇</option><option>可接受</option><option>希望避免</option><option>絕對不行</option></select>
+      </div>
+      <div class="f"><span>是否可接受押金（敷金）</span>
+        <select id="shikikin"><option value="">請選擇</option><option>可接受</option><option>希望避免</option><option>絕對不行</option></select>
+      </div>
+      <div class="f"><span>是否可接受保證人要求</span>
+        <select id="guarantor"><option value="">請選擇</option><option>有日本保證人</option><option>可使用保証会社</option><option>需要仲介協助</option></select>
+      </div>
+      <div class="f"><span>是否可接受緊急連絡人要求</span>
+        <select id="emergency"><option value="">請選擇</option><option>有（日本國內）</option><option>有（海外）</option><option>無，需要協助</option></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">必要設備與條件</div>
+    <div class="sub-label">室內基本設備</div>
+    <div class="cg" id="fac-indoor">
+      <div class="ci" data-val="室內洗衣機置放處">室內洗衣機置放處</div>
+      <div class="ci" data-val="室外洗衣機置放處">室外洗衣機置放處</div>
+      <div class="ci" data-val="浴廁分離">浴廁分離</div>
+      <div class="ci" data-val="免治馬桶">免治馬桶</div>
+      <div class="ci" data-val="化妝洗面台">化妝洗面台</div>
+      <div class="ci" data-val="浴室乾燥機">浴室乾燥機</div>
+      <div class="ci" data-val="24小時換氣機">24小時換氣機</div>
+      <div class="ci" data-val="系統廚房">系統廚房</div>
+      <div class="ci" data-val="IH電磁爐">IH電磁爐</div>
+      <div class="ci" data-val="瓦斯爐">瓦斯爐</div>
+      <div class="ci" data-val="冷暖氣">冷暖氣</div>
+      <div class="ci" data-val="寬頻網路">寬頻網路</div>
+      <div class="ci" data-val="陽台">陽台</div>
+      <div class="ci" data-val="收納空間">收納空間</div>
+      <div class="ci" data-val="家具家電附">家具家電附</div>
+    </div>
+    <div class="sub-label">大樓共用區設備</div>
+    <div class="cg" id="fac-common">
+      <div class="ci" data-val="自動鎖（オートロック）">自動鎖（オートロック）</div>
+      <div class="ci" data-val="監視器">監視器</div>
+      <div class="ci" data-val="管理員常駐">管理員常駐</div>
+      <div class="ci" data-val="宅配收取箱">宅配收取箱</div>
+      <div class="ci" data-val="電梯">電梯</div>
+      <div class="ci" data-val="停車位">停車位</div>
+      <div class="ci" data-val="腳踏車停放">腳踏車停放</div>
+    </div>
+    <div class="sub-label">入住條件</div>
+    <div class="cg" id="fac-rules">
+      <div class="ci" data-val="外國人入住可">外國人入住可</div>
+      <div class="ci" data-val="寵物可">寵物可</div>
+      <div class="ci" data-val="室內吸煙可">室內吸煙可</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">同住者資訊</div>
+    <div class="g3">
+      <div class="f"><span>入住人數</span>
+        <select id="occupants"><option value="">請選擇</option><option>1人（單身）</option><option>2人（夫妻／情侶）</option><option>2人（朋友同住）</option><option>3人以上（家庭）</option></select>
+      </div>
+      <div class="f"><span>有無兒童</span>
+        <select id="children"><option value="">無</option><option>有（嬰幼兒）</option><option>有（學齡兒童）</option></select>
+      </div>
+      <div class="f"><span>有無寵物</span>
+        <select id="pets"><option value="">無</option><option>貓</option><option>小型犬</option><option>中大型犬</option><option>其他</option></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">職業與收入（保証会社審查參考用）</div>
+    <div class="g3">
+      <div class="f"><span>在日本是否曾有住所</span>
+        <select id="prev-address"><option value="">請選擇</option><option>有（可提供前住所地址）</option><option>無（首次入住日本）</option></select>
+      </div>
+      <div class="f"><span>職業類型</span>
+        <select id="occupation"><option value="">請選擇</option><option>上班族</option><option>打工</option><option>自由工作者／自營業</option><option>學生</option><option>退休</option><option>無業（資產所得）</option><option>其他</option></select>
+      </div>
+      <div class="f"><span>年收入（萬円）</span><input id="income" placeholder="例：300萬円以上"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">其他需求 / 備注</div>
+    <div class="f"><textarea id="notes" placeholder="例：地板顏色偏好深色或淺色、希望附近有超市、不介意舊一點的物件但電梯是必須的、預算可彈性調整..."></textarea></div>
+  </div>
+
+  <div class="form-credit">製作者：Lynn　@lynn.velq</div>
+</div>
+
+<button class="dl-btn" id="dl-btn">📥 下載需求表圖片</button>
+<div class="status" id="status"></div>
+
+<script>
+  document.querySelectorAll('.ci').forEach(el => {
+    el.addEventListener('click', () => el.classList.toggle('on'));
+  });
+
+  function gv(id) {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  }
+
+  function getChips(id) {
+    return [...document.querySelectorAll('#' + id + ' .ci.on')].map(el => el.dataset.val);
+  }
+
+  document.getElementById('dl-btn').addEventListener('click', async () => {
+    const btn = document.getElementById('dl-btn');
+    const status = document.getElementById('status');
+    btn.disabled = true;
+    btn.textContent = '⏳ 產生圖片中...';
+    status.textContent = '正在繪製，請稍候...';
+    await new Promise(r => setTimeout(r, 50));
+    try {
+      const img = await renderToCanvas();
+      const link = document.createElement('a');
+      link.download = '日本不動產需求調查表.png';
+      link.href = img;
+      link.click();
+      status.textContent = '✅ 下載完成！';
+      setTimeout(() => status.textContent = '', 3000);
+    } catch(e) {
+      status.textContent = '❌ 錯誤：' + e.message;
+    }
+    btn.disabled = false;
+    btn.textContent = '📥 下載需求表圖片';
+  });
+
+  async function renderToCanvas() {
+    const W = 1100, PAD = 56, CW = W - PAD * 2;
+    const BG='#fffdf9', DARK='#1a1208', BROWN='#3d2f18', GOLD='#9c7f52';
+    const MUTED='#6b5c3e', VMUTED='#b0a090', FIELDBG='#f9f5ef', BORDER='#e0d5c2';
+    const TAGBG='#3d2f18', TAGFG='#f5edd8';
+
+    const now = new Date();
+    const dateStr = now.getFullYear() + '年' + (now.getMonth()+1) + '月' + now.getDate() + '日';
+    const layouts = getChips('layout-group');
+    const indoor  = getChips('fac-indoor');
+    const common  = getChips('fac-common');
+    const rules   = getChips('fac-rules');
+    const ct = gv('commute');
+    const rm = gv('rent-min'), rx = gv('rent-max');
+    const rentTxt = (rm||rx) ? (rm||'?') + ' 〜 ' + (rx||'?') + ' 円' : '—';
+
+    const sections = [
+      { title: '基本資料', rows: [
+        [['中文姓名', gv('name-zh')], ['英文姓名（在留卡）', gv('name-en')]],
+        [['國籍', gv('nationality')], ['聯絡電話 / LINE', gv('contact')]],
+        [['Email', gv('email')]]
+      ]},
+      { title: '目的與時程', rows: [
+        [['租屋目的', gv('purpose')], ['期望入住日期', gv('move-in')]],
+        [['租期長度', gv('lease-term')], ['在日簽證狀況', gv('visa')]]
+      ]},
+      { title: '地點偏好', subsections: [
+        { sub: '居住地點條件', rows: [
+          [['希望都市／縣市', gv('city')], ['希望區域／車站', gv('area')]],
+          [['距最近車站步行時間', gv('walk-time')||'不限'], ['樓層偏好', gv('floor')||'不限']]
+        ]},
+        { sub: '通勤條件', rows: [
+          [['工作地點 / 學校 最近車站', gv('workplace')], ['可接受通勤時間', ct ? ct+'分鐘以內' : '—'], ['可接受轉乘次數', gv('transfers')]]
+        ]}
+      ]},
+      { title: '物件條件', rows: [
+        [['物件類型', gv('prop-type')], ['最低面積', gv('min-size')||'不限'], ['建築年份', gv('build-year')||'不限']]
+      ], chips: [{ sub: '間取（格局）', items: layouts }]},
+      { title: '預算', rows: [
+        [['月租預算，含共益費／管理費（円）', rentTxt], ['初期費用預算', gv('initial-cost')]],
+        [['是否可接受禮金（礼金）', gv('reikin')], ['是否可接受押金（敷金）', gv('shikikin')]],
+        [['是否可接受保證人要求', gv('guarantor')], ['是否可接受緊急連絡人要求', gv('emergency')]]
+      ]},
+      { title: '必要設備與條件', chipGroups: [
+        { sub: '室內基本設備', items: indoor },
+        { sub: '大樓共用區設備', items: common },
+        { sub: '入住條件', items: rules }
+      ]},
+      { title: '同住者、職業與審查資訊', rows: [
+        [['入住人數', gv('occupants')], ['有無兒童', gv('children')||'無'], ['有無寵物', gv('pets')||'無']],
+        [['在日本是否曾有住所', gv('prev-address')], ['職業類型', gv('occupation')], ['年收入（萬円）', gv('income')]]
+      ]},
+    ];
+    const notesVal = gv('notes');
+    if (notesVal) sections.push({ title: '其他需求 / 備注', noteText: notesVal });
+
+    // Estimate height
+    let estH = 56 + 70;
+    for (const sec of sections) {
+      estH += 34;
+      if (sec.noteText) { estH += 70; }
+      else if (sec.subsections) { for (const ss of sec.subsections) { estH += 30; for (const r of ss.rows) estH += 62; } }
+      else {
+        if (sec.rows) for (const r of sec.rows) estH += 62;
+        if (sec.chips) for (const cg of sec.chips) { estH += 30; estH += Math.ceil((cg.items.length||1)/6)*34+10; }
+        if (sec.chipGroups) for (const cg of sec.chipGroups) { estH += 30; estH += Math.ceil((cg.items.length||1)/5)*34+10; }
+      }
+      estH += 28;
+    }
+    estH += 60;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = W*2; canvas.height = estH*2;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(2,2);
+
+    const rr = (x,y,w,h,r,fill,stroke) => {
+      ctx.beginPath();
+      ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+      ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+      ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+      ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle=fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle=stroke; ctx.lineWidth=1; ctx.stroke(); }
+    };
+
+    const txt = (t,x,y,col,size,align='left',maxW) => {
+      ctx.fillStyle=col; ctx.font=size+'px "Noto Sans JP",sans-serif';
+      ctx.textAlign=align; ctx.textBaseline='alphabetic';
+      maxW ? ctx.fillText(t||'',x,y,maxW) : ctx.fillText(t||'',x,y);
+    };
+
+    const fieldBox = (label,value,x,y,w) => {
+      txt(label,x,y+12,GOLD,11);
+      rr(x,y+18,w,28,4,FIELDBG,BORDER);
+      txt(value||'—',x+10,y+37,DARK,13,'left',w-20);
+      return y+52;
+    };
+
+    const drawRow = (pairs,y,totalW) => {
+      const n=pairs.length, fw=(totalW-(n-1)*16)/n;
+      pairs.forEach(([l,v],i) => fieldBox(l,v,PAD+i*(fw+16),y,fw));
+      return y+52;
+    };
+
+    const chipLine = (items,startX,startY,maxW) => {
+      let cx2=startX, cy=startY;
+      if (!items||!items.length) { txt('未勾選',cx2,cy+14,VMUTED,12); return cy+26; }
+      ctx.font='12px "Noto Sans JP",sans-serif';
+      for (const item of items) {
+        const tw=ctx.measureText(item).width+20;
+        if (cx2+tw>startX+maxW && cx2>startX) { cx2=startX; cy+=28; }
+        rr(cx2,cy,tw,22,4,TAGBG,null);
+        txt(item,cx2+10,cy+15,TAGFG,12);
+        cx2+=tw+8;
+      }
+      return cy+30;
+    };
+
+    const secLine = (title,y) => {
+      txt(title.toUpperCase(),PAD,y+12,GOLD,10);
+      ctx.font='10px sans-serif';
+      const tw=ctx.measureText(title.toUpperCase()).width+12;
+      ctx.strokeStyle=BORDER; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(PAD+tw,y+7); ctx.lineTo(PAD+CW,y+7); ctx.stroke();
+      return y+22;
+    };
+
+    const subLine = (sub,y) => {
+      txt(sub,PAD,y+12,'#b09070',11);
+      ctx.strokeStyle=BORDER; ctx.lineWidth=0.5; ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.moveTo(PAD,y+18); ctx.lineTo(PAD+CW,y+18); ctx.stroke();
+      ctx.setLineDash([]);
+      return y+24;
+    };
+
+    ctx.fillStyle=BG; ctx.fillRect(0,0,W,estH);
+
+    // Header
+    txt('🏠  日本不動產需求調查表',PAD,46,BROWN,26);
+    txt('填寫日期：'+dateStr,PAD+CW,46,GOLD,12,'right');
+    ctx.strokeStyle=BROWN; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(PAD,56); ctx.lineTo(PAD+CW,56); ctx.stroke();
+
+    let y=80;
+    for (const sec of sections) {
+      y=secLine(sec.title,y); y+=6;
+      if (sec.noteText) {
+        rr(PAD,y,CW,56,5,FIELDBG,BORDER);
+        txt(sec.noteText,PAD+12,y+22,DARK,13,'left',CW-24);
+        y+=64;
+      } else if (sec.subsections) {
+        for (const ss of sec.subsections) {
+          y=subLine(ss.sub,y); y+=4;
+          for (const row of ss.rows) { y=drawRow(row,y,CW); y+=10; }
+        }
+      } else {
+        if (sec.rows) for (const row of sec.rows) { y=drawRow(row,y,CW); y+=10; }
+        if (sec.chips) for (const cg of sec.chips) { y=subLine(cg.sub,y); y+=4; y=chipLine(cg.items,PAD,y,CW); y+=8; }
+        if (sec.chipGroups) for (const cg of sec.chipGroups) { y=subLine(cg.sub,y); y+=4; y=chipLine(cg.items,PAD,y,CW); y+=8; }
+      }
+      y+=14;
+      ctx.strokeStyle=BORDER; ctx.lineWidth=0.8;
+      ctx.beginPath(); ctx.moveTo(PAD,y); ctx.lineTo(PAD+CW,y); ctx.stroke();
+      y+=14;
+    }
+
+    // Footer
+    y+=6;
+    ctx.strokeStyle=BORDER; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(PAD,y); ctx.lineTo(PAD+CW,y); ctx.stroke();
+    y+=16;
+    txt('本表單由用戶自行填寫，僅供仲介參考使用',PAD,y,VMUTED,11);
+    txt('製作者：Lynn　@lynn.velq',PAD+CW,y,GOLD,12,'right');
+
+    const finalH=y+30;
+    const out=document.createElement('canvas');
+    out.width=W*2; out.height=finalH*2;
+    out.getContext('2d').drawImage(canvas,0,0);
+    return out.toDataURL('image/png');
+  }
+</script>
+</body>
+</html>
